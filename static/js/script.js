@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptions);
 
     // Add fade-in class to elements and observe them
-    const fadeElements = document.querySelectorAll('.section-header, .project-card, .skill-category, .about-text');
+    const fadeElements = document.querySelectorAll('.section-header, .project-card, .skill-category, .about-text, .contact-item');
     fadeElements.forEach(el => {
         el.classList.add('fade-in');
         observer.observe(el);
@@ -92,15 +92,42 @@ document.addEventListener('DOMContentLoaded', function() {
         card.style.animationDelay = `${index * 0.1}s`;
     });
 
-    // Add hover effect to project cards
+    // Add enhanced hover effects to project cards
     projectCards.forEach(card => {
+        const demoPlaceholder = card.querySelector('.demo-placeholder');
+        
         card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-10px) scale(1.02)';
+            this.style.transform = 'translateY(-15px) scale(1.02)';
+            if (demoPlaceholder) {
+                const icon = demoPlaceholder.querySelector('i');
+                if (icon) {
+                    icon.style.transform = 'scale(1.2)';
+                    icon.style.color = '#00ff87';
+                }
+            }
         });
         
         card.addEventListener('mouseleave', function() {
             this.style.transform = 'translateY(0) scale(1)';
+            if (demoPlaceholder) {
+                const icon = demoPlaceholder.querySelector('i');
+                if (icon) {
+                    icon.style.transform = 'scale(1)';
+                    icon.style.color = '#00ff87';
+                }
+            }
         });
+        
+        // Add click effect to demo placeholder
+        if (demoPlaceholder) {
+            demoPlaceholder.addEventListener('click', function() {
+                // Add a pulse animation
+                this.style.animation = 'pulse 0.6s ease-in-out';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 600);
+            });
+        }
     });
 
     // Add typing effect to hero title (optional enhancement)
@@ -120,13 +147,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // heroTitle.textContent = '';
     // typeWriter();
 
-    // Add parallax effect to hero section
+    // Add subtle parallax effect to hero section
     window.addEventListener('scroll', function() {
         const scrolled = window.pageYOffset;
         const hero = document.querySelector('.hero');
-        const parallax = scrolled * 0.5;
+        const parallax = scrolled * 0.3;
         
-        if (hero) {
+        if (hero && scrolled < window.innerHeight) {
             hero.style.transform = `translateY(${parallax}px)`;
         }
     });
@@ -165,22 +192,38 @@ document.addEventListener('DOMContentLoaded', function() {
         img.style.transition = 'opacity 0.3s ease';
     });
 
-    // Add copy email functionality
+    // Add enhanced copy email functionality
     const emailLink = document.querySelector('a[href^="mailto:"]');
     if (emailLink) {
         emailLink.addEventListener('click', function(e) {
             e.preventDefault();
             const email = this.textContent;
+            const contactItem = this.closest('.contact-item');
             
             // Try to copy to clipboard
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(email).then(() => {
-                    // Show temporary success message
+                    // Show temporary success message with visual feedback
                     const originalText = this.textContent;
-                    this.textContent = 'Email copied!';
+                    this.textContent = '✓ Email copied!';
+                    
+                    if (contactItem) {
+                        contactItem.style.background = 'linear-gradient(135deg, rgba(0, 255, 135, 0.2), rgba(59, 130, 246, 0.2))';
+                        contactItem.style.borderColor = '#00ff87';
+                        contactItem.style.transform = 'scale(1.02)';
+                    }
+                    
                     setTimeout(() => {
                         this.textContent = originalText;
+                        if (contactItem) {
+                            contactItem.style.background = '';
+                            contactItem.style.borderColor = '';
+                            contactItem.style.transform = '';
+                        }
                     }, 2000);
+                }).catch(() => {
+                    // Fallback: open email client
+                    window.location.href = `mailto:${email}`;
                 });
             } else {
                 // Fallback: open email client
@@ -213,7 +256,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Add CSS for ripple effect
+// Add CSS for ripple effect and animations
 const style = document.createElement('style');
 style.textContent = `
     .btn {
@@ -237,12 +280,47 @@ style.textContent = `
         }
     }
     
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
     .nav-link.active {
         color: #00ff87 !important;
     }
     
     .nav-link.active::after {
-        width: 100% !important;
+        width: 80% !important;
+    }
+    
+    .demo-placeholder {
+        cursor: pointer;
+    }
+    
+    .demo-placeholder:hover {
+        transform: scale(1.02);
     }
 `;
 document.head.appendChild(style);
+
+// Add smooth entrance animations
+window.addEventListener('load', function() {
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) {
+        heroContent.style.opacity = '0';
+        heroContent.style.transform = 'translateY(50px)';
+        
+        setTimeout(() => {
+            heroContent.style.transition = 'all 1s ease-out';
+            heroContent.style.opacity = '1';
+            heroContent.style.transform = 'translateY(0)';
+        }, 300);
+    }
+    
+    // Add staggered animation to skill categories
+    const skillCategories = document.querySelectorAll('.skill-category');
+    skillCategories.forEach((category, index) => {
+        category.style.animationDelay = `${index * 0.2}s`;
+    });
+});
