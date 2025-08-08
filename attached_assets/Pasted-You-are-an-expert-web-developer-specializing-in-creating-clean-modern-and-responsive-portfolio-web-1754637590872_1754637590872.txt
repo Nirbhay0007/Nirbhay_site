@@ -1,0 +1,113 @@
+You are an expert web developer specializing in creating clean, modern, and responsive portfolio websites for software engineers. Your task is to generate the complete HTML, CSS, and JavaScript code for a single-page portfolio website for an AI engineering student named Nirbhay Prajapati.
+
+Objective: Create a visually appealing and professional portfolio website that effectively showcases Nirbhay's skills and projects to potential employers at tech startups. The design should be minimalist, with a dark theme, and fully responsive for mobile and desktop viewing.
+
+Key Information to Include:
+
+Name: Nirbhay Prajapati
+
+Email: nirbhayprj@gmail.com
+
+LinkedIn: https://www.linkedin.com/in/nirbhay-prajapati-b95200262/
+
+GitHub: https://github.com/Nirbhay0007
+
+Education: B.Tech in AI & ML at Galgotias University (Expected Graduation: 2028)
+
+Projects:
+
+Lumen Research Agent: An autonomous AI agent for multi-step research using LangGraph, Tavily API, and Beautiful Soup. (GitHub: https://github.com/Nirbhay0007/lumen)
+
+Desktop Manager Agent: A conversational AI to manage desktop files and apps using LangChain and PyAutoGUI. (GitHub: https://github.com/Nirbhay0007/DesktopManagerAgent)
+
+AlgoGenini: An interactive DSA problem-solver using the Google Gemini Pro API and Streamlit. (GitHub: https://github.com/Nirbhay0007/AlgoGenini1)
+
+Planner Agent: A sophisticated planner agent using LangGraph for structured reasoning and task decomposition. (GitHub: https://github.com/Nirbhay0007/Planner_Agent)
+
+Skills:
+
+Languages: Python
+
+AI/ML Frameworks: LangChain, LangGraph
+
+Libraries: PyAutoGUI, Beautiful Soup, Streamlit
+
+Tools & APIs: Git, GitHub, OpenAI API, Google Gemini Pro API, Tavily API
+
+Website Structure and Content (Single Page):
+
+Header/Navigation Bar:
+
+Should be sticky at the top.
+
+Include Nirbhay's name or a simple logo on the left.
+
+Links on the right: "About", "Projects", "Contact". These should smoothly scroll to the corresponding sections.
+
+Hero Section:
+
+Headline: "Nirbhay Prajapati"
+
+Sub-headline: "Aspiring AI Engineer | Building Autonomous Agents"
+
+Introduction: "I design and build intelligent AI agents that solve complex problems, from automated research to structured task planning. Currently pursuing a B.Tech in AI & ML at Galgotias University."
+
+Buttons: A primary button "View My Work" (links to #projects) and a secondary button "Get In Touch" (links to #contact).
+
+Links: Small, clean icons for LinkedIn and GitHub.
+
+About Me Section (ID: about):
+
+A brief, 2-3 sentence paragraph expanding on the passion for building with LLMs and creating practical AI solutions.
+
+Skills Section:
+
+Display the skills listed above in a clean, grid-based layout. Each skill should be a styled tag.
+
+Projects Section (ID: projects):
+
+Title: "My Projects"
+
+Use a responsive grid to display 4 project cards.
+
+Each card must contain:
+
+A placeholder for a GIF/Image (e.g., using https://placehold.co/600x400/1a1a1a/ffffff?text=Project+Demo).
+
+Project Title.
+
+A 1-2 sentence description.
+
+A list of "Key Technology" tags.
+
+Two buttons: "View Code" (linking to the specific GitHub repo) and "Live Demo" (this can be a disabled button or link to '#' if no live demo exists).
+
+Contact Section (ID: contact):
+
+Title: "Let's Connect"
+
+Text: "I'm currently seeking internship opportunities for Summer 2026. If you think I'd be a good fit for your team, or just want to chat about AI, feel free to reach out!"
+
+Display the email address nirbhayprj@gmail.com clearly.
+
+Include the LinkedIn and GitHub icons again here.
+
+Footer:
+
+A simple footer with "© 2025 Nirbhay Prajapati. Built with AI."
+
+Technical & Styling Requirements:
+
+Frameworks: Use HTML, CSS, and JavaScript. Do not use complex frameworks like React/Vue unless absolutely necessary.
+
+Styling: Use a modern, dark theme. The primary color palette should be shades of dark gray/black, with an accent color (e.g., a vibrant blue or green) for buttons, links, and highlights.
+
+Font: Use a clean, sans-serif font like 'Inter' or 'Poppins' from Google Fonts.
+
+Responsiveness: The layout must be fully responsive and look great on mobile phones, tablets, and desktops. Use media queries.
+
+Animations: Add subtle hover effects on buttons and project cards. Implement smooth scrolling for navigation links.
+
+Code Quality: The code should be well-commented, clean, and organized into a single index.html, a style.css, and a script.js file.
+
+Please generate the complete, self-contained code for these three files.
