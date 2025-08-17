@@ -9,10 +9,11 @@ logging.basicConfig(level=logging.DEBUG)
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "dev-secret-key-change-in-production")
 
-@app.route('/')
+
+@app.route("/")
 def index():
     """Serve the main portfolio page"""
-    return render_template('index.html')
+    return render_template("index.html")
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+
+# The app is served by Vercel, no need to run it directly
